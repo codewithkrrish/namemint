@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NameMint — Username Generator</title>
+  <meta name="description" content="NameMint turns a keyword into twenty username ideas in four styles — gaming, aesthetic, professional and minimal. Pick a style, copy a name, check it on Instagram, X or GitHub. Everything runs in your browser — nothing is uploaded or stored.">
+  <link rel="canonical" href="https://namemint-app.vercel.app/">
+  <meta name="theme-color" content="#0B0B0F">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NameMint — Username Generator">
+  <meta property="og:description" content="Twenty username ideas from one keyword, in gaming, aesthetic, professional and minimal styles. Copy a name and check it on Instagram, X or GitHub.">
+  <meta property="og:url" content="https://namemint-app.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NameMint — Username Generator">
+  <meta name="twitter:description" content="Twenty username ideas from one keyword, in gaming, aesthetic, professional and minimal styles. Copy a name and check it on Instagram, X or GitHub.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>NameMint</h1>
+      <p class="tagline">Twenty username ideas from one keyword. Pick a style, copy a name, check it yourself on the platform.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel controls" aria-label="Username controls">
+      <div class="field">
+        <label for="keyword-input">Keyword (one or two words)</label>
+        <input id="keyword-input" type="text" placeholder="e.g. krrish, midnight gamer, luna" autocomplete="off" maxlength="60">
+        <p class="hint">Your keyword is woven into every name. Leave it blank and a sensible default per style is used.</p>
+        <div id="sample-chips" class="chips" aria-label="Sample keywords"></div>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="mode-label">Style</span>
+        <div id="mode-pills" class="pills" role="group" aria-labelledby="mode-label"></div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">Variants</span>
+        <div class="toggles">
+          <label class="toggle">
+            <input id="numbers-toggle" type="checkbox" checked>
+            <span>Numbers (digits + digit swaps)</span>
+          </label>
+          <label class="toggle">
+            <input id="separators-toggle" type="checkbox" checked>
+            <span>Separators (dots and underscores)</span>
+          </label>
+          <label class="toggle">
+            <input id="symbols-toggle" type="checkbox">
+            <span>Symbol accents (xX_ _Xx style)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="max-length-select">Max length</label>
+        <select id="max-length-select"></select>
+        <p class="hint">Names longer than this are left out of the list.</p>
+      </div>
+
+      <div class="actions-row">
+        <button id="generate-btn" type="button" class="btn primary">Generate usernames</button>
+        <button id="shuffle-btn" type="button" class="btn">Shuffle</button>
+        <button id="copy-all-btn" type="button" class="btn">Copy all names</button>
+      </div>
+
+      <div class="field">
+        <label for="search-input">Search these names</label>
+        <input id="search-input" type="search" placeholder="Type a word to filter the names below" autocomplete="off">
+      </div>
+
+      <p id="copy-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="results" aria-label="Generated usernames">
+      <div class="results-head">
+        <h2>Your usernames</h2>
+        <p id="names-count" class="count"></p>
+      </div>
+      <p id="results-note" class="note"></p>
+      <div id="names-list" class="names-list"></div>
+    </section>
+
+    <section id="favourites-section" class="results" aria-label="Saved usernames" hidden>
+      <div class="results-head">
+        <h2>Saved usernames</h2>
+        <button id="clear-favourites-btn" type="button" class="btn small" hidden>Clear saved</button>
+      </div>
+      <div id="favourites-list" class="names-list"></div>
+    </section>
+
+    <section id="history-section" class="results" aria-label="Recent generations" hidden>
+      <div class="results-head">
+        <h2>Recent generations</h2>
+        <button id="clear-history-btn" type="button" class="btn small" hidden>Clear history</button>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+    </section>
+
+    <section class="panel about" aria-label="How it works">
+      <h2>How it works</h2>
+      <p>NameMint mixes your keyword with a word bank for the style you pick. Gaming names get bold affixes and gamer words, aesthetic names get soft words and dots, professional names get clean role words like "dev" and "studio", and minimal names stay short and plain. The same keyword and settings always produce the same set; Shuffle rolls a different one.</p>
+      <p>There is no account, no server and no upload: everything happens in your browser, and your saved names and history never leave this device. Each name links straight to its profile page on Instagram, X and GitHub so you can check it yourself.</p>
+      <p>Honest limits: these are suggestions, not guarantees. NameMint cannot check whether a name is taken — only the platform can, and a name that is free on one platform may be taken on another. Check before you commit to one, and keep it short and easy to spell if you want people to remember it.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built by krrish · <a href="https://github.com/codewithkrrish/namemint">github.com/codewithkrrish/namemint</a> · <a href="https://www.instagram.com/krrishx.ai">Instagram</a></p>
+      <p class="privacy">Everything is generated locally in your browser, never uploaded.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
